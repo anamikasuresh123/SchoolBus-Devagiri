@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buses</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #003366, #ff9900);
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        h1 { padding: 20px; }
+        .bus-button {
+            display: inline-block;
+            margin: 15px;
+            padding: 15px 25px;
+            font-size: 18px;
+            background: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .bus-button:hover {
+            background: #e68a00;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Select a Bus</h1>
+    {% for bus in buses %}
+        <a class="bus-button" href="{% url 'bus_students' bus.id %}">
+            {{ bus.busno }} ({{ bus.ROUTEID.source }} → {{ bus.ROUTEID.destination }})
+        </a>
+    {% empty %}
+        <p>No buses available.</p>
+    {% endfor %}
+</body>
+</html>

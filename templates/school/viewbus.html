@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #003366, #ff9900);
+            color: white;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .add-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #ff9900;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #003366;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th {
+            background: #003366;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background-color: #f2f2f2;
+        }
+
+        .delete-btn {
+            padding: 6px 12px;
+            background: red;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Bus Management
+    </div>
+
+    <div class="container">
+        <div class="card">
+
+            <a href="addbusdetails" class="add-btn">+ Add New Bus</a>
+
+            <table>
+                <tr>
+                    <th>Bus Number</th>
+                    <th>Route</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for i in bu %}
+                <tr>
+                    <td>{{ i.busno }}</td>
+                    <td>{{ i.ROUTEID.source }} → {{ i.ROUTEID.destination }}</td>
+                    <td>
+                        <a href="/deletebus/{{ i.id }}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Bus Management System
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Bus</title>
+    <style>
+        /* Body & background */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #003366, #ff9900);
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Main container card */
+        .container {
+            background: rgba(0, 51, 102, 0.85);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #ffcc00;
+            font-size: 28px;
+        }
+
+        /* Form elements */
+        select {
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            margin-right: 20px;
+            cursor: pointer;
+            min-width: 220px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #ff9900, #ffcc00);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #e68a00, #ffb84d);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+            select, button {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select a Bus</h1>
+        <form method="get" action="{% url 'bus_students' 0 %}" id="busForm">
+            <select name="bus" id="busSelect">
+                <option value="" disabled selected>-- Choose Bus Number --</option>
+                {% for bus in buses %}
+                    <option value="{{ bus.id }}">{{ bus.busno }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Show Students</button>
+        </form>
+    </div>
+
+    <script>
+        // Update form action dynamically when selecting a bus
+        const busForm = document.getElementById('busForm');
+        const busSelect = document.getElementById('busSelect');
+
+        busForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const busId = busSelect.value;
+            if(busId){
+                window.location.href = `/buses/${busId}/students/`;
+            }
+        });
+    </script>
+</body>
+</html>
+    

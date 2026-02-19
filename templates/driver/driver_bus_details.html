@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Bus Details</title>
+    <style>
+        /* Body & background */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #003366, #ff9900);
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            padding: 20px;
+            color: #ffcc00;
+            text-align: center;
+        }
+
+        /* Table container card */
+        .table-container {
+            background: rgba(0, 51, 102, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 900px;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(45deg, #ff9900, #ffcc00);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        tr:nth-child(odd) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.01);
+            transition: 0.2s;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px 12px;
+                font-size: 16px;
+            }
+
+            .table-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Driver Bus Details</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Bus No</th>
+                    <th>Route</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in bus %}
+                <tr>
+                    <td>{{ i.busno }}</td>
+                    <td>{{ i.ROUTEID.source }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No bus assigned.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
